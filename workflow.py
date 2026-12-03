@@ -75,7 +75,7 @@ def generate_workflow(text):
         if "update" in s: raw_steps.append("Update system records")
         if "save" in s or "store" in s: raw_steps.append("Save data to database")
         if "email" in s or "send" in s: raw_steps.append("Send communication/notification")
-        if "end" in s or "finish" in s: raw_steps.append("Complete workflow process")
+        if re.search(r"\b(?:end|finish)\b", s): raw_steps.append("Complete workflow process")
 
     # -------- DEDUPLICATION + NUMBERING --------
     final_steps = []
