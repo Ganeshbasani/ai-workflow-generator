@@ -1,129 +1,73 @@
-<h1 align="center">🤖 AI-Driven Dynamic Workflow Generator</h1>
-<h3 align="center">Transform Natural Language into Structured Workflows 🚀</h3>
+# Natural Language Workflow Generator
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/834efbf3-e2db-4db9-a3d2-56cad13f90e3" alt="AI Workflow Generator UI" width="90%" />
-</p>
+A Python and Streamlit project that turns process descriptions into ordered, readable workflow steps using deterministic text parsing and domain-specific rules. It is a rule-based automation prototype, not a trained language model or a workflow execution engine.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-Backend-blue?style=for-the-badge&logo=python"/>
-  <img src="https://img.shields.io/badge/Streamlit-App-red?style=for-the-badge&logo=streamlit"/>
-  <img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge"/>
-</p>
+[Streamlit demo (availability may vary)](https://ai-workflow-generator-cysztisfr9rbs8ro7fcuuw.streamlit.app/) · [CI checks](https://github.com/Ganeshbasani/ai-workflow-generator/actions)
 
----
+<img alt="Workflow generator interface" src="https://github.com/user-attachments/assets/834efbf3-e2db-4db9-a3d2-56cad13f90e3" width="90%" />
 
-## 📌 Overview  
-The **AI-Driven Dynamic Workflow Generator** converts natural language descriptions into structured workflows. Users can describe any process (Business, IT, Education), and the system automatically generates step-by-step workflows using intelligent rule-based logic. Designed to simulate AI-style reasoning with scalable backend processing and a modern UI.
+## Features
 
----
+- Convert natural-language process descriptions into ordered steps
+- Domain-specific rules for business, education, software, IT infrastructure, real estate and healthcare examples
+- Optional PDF or TXT context uploads
+- Deduplication and step numbering
+- CSV and PDF export
+- Regression tests for validation, payment handling, duplicate steps and fallback behavior
 
-## ✨ Features  
-- 🚀 Convert plain English → structured workflows  
-- 🧠 Rule-based intelligent workflow engine  
-- 📊 Supports Business, IT & Education domains
-- 🔁 Automatic duplicate step removal  
-- ⚡ Handles small to enterprise-scale workflows  
-- 🎯 Basic conditional logic (e.g., failed payment)  
-- 🎨 Modern dark UI (HTML + CSS embedded)  
-- 🌐 One-click deployment via Streamlit Cloud  
+## Processing pipeline
 
----
+```mermaid
+flowchart LR
+    A[Process description] --> B[Normalize and split sentences]
+    B --> C[Keyword and rule matching]
+    C --> D[Deduplicate and number]
+    D --> E[Review workflow]
+    E --> F[Export CSV or PDF]
+```
 
-## 🧠 How It Works  
-User Input  
-⬇  
-Sentence Splitting  
-⬇  
-Keyword Detection  
-⬇  
-Rule-Based Processing  
-⬇  
-Generate Workflow Steps  
-⬇  
-Remove Duplicates  
-⬇  
-Display Output  
+### Example
 
----
+Input: **Customer registers, places order, makes payment and generates invoice.**
 
-## ⚙️ Tech Stack  
-| Layer         | Technology                        |
-|--------------|----------------------------------|
-| 🖥️ Frontend  | HTML, CSS (Embedded in Streamlit) |
-| ⚙️ Backend   | Python                           |
-| 🚀 Framework | Streamlit                        |
-| 🧠 Logic     | Rule-Based Engine                |
-| 🌐 Deployment| Streamlit Cloud                  |
-| 🔧 Tools     | Git, GitHub                      |
+Example generated steps:
 
----
+1. Register new client/customer
+2. Process order request
+3. Process payment transaction
+4. Generate tax invoice
 
-## 📂 Project Structure  
-ai-workflow-generator/  
-│── app.py              # Main Streamlit app  
-│── workflow.py         # Workflow logic engine  
-│── requirements.txt    # Dependencies  
-│── README.md  
+## Stack
 
----
+Python · Streamlit · Regular expressions · pandas · pypdf · fpdf2 · unittest · GitHub Actions
 
-## 🧪 Example  
-### 📝 Input  
-Customer registers. Places order. Makes payment. Generate invoice.  
+## Run locally
 
-### ✅ Output  
-Step 1: Register customer  
-Step 2: Save data to database  
-Step 3: Process customer order  
-Step 4: Process payment  
-Step 5: Generate invoice  
-
----
-
-## 🧪 Testing & Scalability  
-✔ Small workflows (3–5 steps)  
-✔ Medium workflows (10–15 steps)  
-✔ Large workflows (20+ steps)  
-✔ Multi-domain scenarios  
-
----
-
-## 🎨 UI Highlights  
-- Dark gradient modern UI  
-- SaaS-style layout  
-- Card-based workflow display  
-- Fully embedded HTML/CSS  
-- No external frontend dependencies  
-
----
-🌐 Live Demo
-
-🔗 https://ai-workflow-generator-cysztisfr9rbs8ro7fcuuw.streamlit.app/
-
-🔮 Future Enhancements
-📊 Workflow visualization (flowcharts)
-📄 Export workflows (PDF/Text)
-🎨 Domain-based color tagging
-🤖 NLP-based intelligent parsing
-🗂 Workflow history tracking
-👨‍💻 Author
-
-Ganesh Basani
-📧 ganeshbasani43@gmail.com
-
-🔗 https://github.com/Ganeshbasani
-
-📜 License
-
-This project is open-source and intended for educational purposes.
-
-<h3 align="center">⭐ If you like this project, give it a star ⭐</h3>
-
-## ▶️ Run Locally  
 ```bash
-git clone https://github.com/Ganeshbasani/ai-workflow-generator
+git clone https://github.com/Ganeshbasani/ai-workflow-generator.git
 cd ai-workflow-generator
-pip install -r requirements.txt
+python -m venv .venv
+# Activate your virtual environment.
+python -m pip install -r requirements.txt
 streamlit run app.py
+```
+
+Run regression tests:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Repository layout
+
+- [Streamlit UI and export utilities](app.py)
+- [Deterministic workflow rules](workflow.py)
+- [Dependencies](requirements.txt)
+- [Regression tests](tests/test_workflow.py)
+- [Continuous integration](.github/workflows/ci.yml)
+
+## Limitations
+
+Output quality depends on keyword coverage and input wording. Steps are suggestions for human review, not executed actions; the system does not validate domain-specific regulatory, medical or operational requirements. It does not claim arbitrary natural-language understanding or enterprise-scale benchmarks.
+
+[Ganesh Basani — engineering portfolio](https://github.com/Ganeshbasani)
